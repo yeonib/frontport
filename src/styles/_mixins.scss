@@ -1,0 +1,16 @@
+// 공유 mixin (반복 로직) — @use 로 가져와 @include 로 사용한다.
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// breakpoint 값은 미디어쿼리 "조건문"에 들어가야 해서 CSS 변수로 못 씀 → SCSS 변수로 관리
+$bp-mobile: 768px;
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
