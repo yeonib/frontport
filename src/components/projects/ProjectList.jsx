@@ -10,8 +10,12 @@ export default function ProjectList({
   setHoverIndex,
 }) {
   const wheelLock = useRef(false);
+  const touchStartY = useRef(null);
 
   useEffect(() => {
+    /* =========================
+       PC - Mouse Wheel
+    ========================= */
     const handleWheel = (e) => {
       e.preventDefault();
 
@@ -34,12 +38,81 @@ export default function ProjectList({
       }
     };
 
+    /* =========================
+       Mobile / Tablet - Touch
+    ========================= */
+    const handleTouchStart = (e) => {
+      touchStartY.current = e.touches[0].clientY;
+    };
+
+    const handleTouchEnd = (e) => {
+      if (touchStartY.current === null) return;
+
+      const touchEndY = e.changedTouches[0].clientY;
+
+      const distance =
+        touchStartY.current - touchEndY;
+
+      // 너무 작은 손가락 움직임은 무시
+      const SWIPE_THRESHOLD = 40;
+
+      if (Math.abs(distance) < SWIPE_THRESHOLD) {
+        touchStartY.current = null;
+        return;
+      }
+
+      /* 위로 Swipe → 다음 프로젝트 */
+      if (distance > 0) {
+        setActiveIndex((prev) =>
+          Math.min(prev + 1, projects.length - 1)
+        );
+      }
+
+      /* 아래로 Swipe → 이전 프로젝트 */
+      if (distance < 0) {
+        setActiveIndex((prev) =>
+          Math.max(prev - 1, 0)
+        );
+      }
+
+      touchStartY.current = null;
+    };
+
     window.addEventListener("wheel", handleWheel, {
       passive: false,
     });
 
+    window.addEventListener(
+      "touchstart",
+      handleTouchStart,
+      {
+        passive: true,
+      }
+    );
+
+    window.addEventListener(
+      "touchend",
+      handleTouchEnd,
+      {
+        passive: true,
+      }
+    );
+
     return () => {
-      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener(
+        "wheel",
+        handleWheel
+      );
+
+      window.removeEventListener(
+        "touchstart",
+        handleTouchStart
+      );
+
+      window.removeEventListener(
+        "touchend",
+        handleTouchEnd
+      );
     };
   }, [projects.length, setActiveIndex]);
 
