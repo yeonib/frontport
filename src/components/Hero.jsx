@@ -47,24 +47,64 @@ export default function Hero() {
 
     window.addEventListener("mousemove", handleMouseMove);
 
-    return () =>
+    return () => {
       window.removeEventListener("mousemove", handleMouseMove);
+    };
   }, [mouseX, mouseY]);
 
   return (
-    <main className="pt-50">
-      <section className="flex min-h-[50vh] items-center justify-center">
-        <div className="flex flex-col items-center">
+    <main
+      className="
+        pt-18
+        sm:pt-18
+        md:pt-40
+        lg:pt-50
+      "
+    >
+      <section
+        className="
+          flex
+          items-center
+          justify-center
 
+          min-h-[30vh]
+          sm:min-h-[35vh]
+          md:min-h-[35vh]
+          lg:min-h-[50vh]
+        "
+      >
+        <div
+          className="
+            flex
+            w-full
+            flex-col
+            items-center
+
+            px-4
+            sm:px-5
+            md:px-6
+            lg:px-8
+          "
+        >
           {/* FN */}
           <span
             className="
               self-start
-              mb-6
               font-ba4n
-              text-2xl
               font-medium
               text-[#000]
+
+              mb-3
+              text-sm
+
+              sm:mb-4
+              sm:text-base
+
+              md:mb-5
+              md:text-xl
+
+              lg:mb-6
+              lg:text-2xl
             "
           >
             FN
@@ -82,20 +122,31 @@ export default function Hero() {
               transformStyle: "preserve-3d",
             }}
             className="
+              w-full
+              whitespace-nowrap
+
               font-ba4n
-              text-[#000]
               font-black
+              text-[#000]
+
+              text-center
               leading-[0.82]
               tracking-[-0.1em]
-              text-center
-              text-[clamp(8rem,20vw,24rem)]
+
+              text-[clamp(3rem,17vw,6rem)]
+
+              sm:text-[clamp(4rem,17vw,8rem)]
+
+              md:text-[clamp(6rem,18vw,12rem)]
+
+              lg:text-[clamp(8rem,20vw,24rem)]
+
               will-change-transform
               select-none
             "
           >
             YEONHEE
           </motion.h1>
-
         </div>
       </section>
     </main>

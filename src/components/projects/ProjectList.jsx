@@ -3,8 +3,6 @@
 import { useEffect, useRef } from "react";
 import ProjectItem from "./ProjectItem";
 
-const ITEM_HEIGHT = 120;
-
 export default function ProjectList({
   projects,
   activeIndex,
@@ -49,20 +47,42 @@ export default function ProjectList({
     <div
       className="
         relative
-        w-[30vw]
-        max-w-[700px]
         h-[100vh]
-        overflow-hidden
         flex-shrink-0
+        overflow-hidden
+
+        w-[38vw]
+        [--item-height:3.5rem]
+
+        md:w-[34vw]
+        md:[--item-height:5rem]
+
+        lg:w-[30vw]
+        lg:max-w-[43.75rem]
+        lg:[--item-height:7.5rem]
       "
     >
       {/* Track */}
       <div
-        className="absolute left-0 top-1/2 w-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]"
+        className="
+          absolute
+          left-0
+          top-1/2
+          w-full
+
+          transition-transform
+          duration-700
+          ease-[cubic-bezier(.22,1,.36,1)]
+        "
         style={{
-          transform: `translateY(calc(-55px - ${
-            activeIndex * ITEM_HEIGHT
-          }px))`,
+          transform: `
+            translateY(
+              calc(
+                var(--item-height) / -2
+                - ${activeIndex} * var(--item-height)
+              )
+            )
+          `,
         }}
       >
         {projects.map((project, index) => (

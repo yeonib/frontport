@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { projects } from "@/data/projects";
 
@@ -17,23 +16,33 @@ export default function ProjectInfo({
     <div
       className="
         fixed
-        bottom-6
-        md:bottom-8
-        lg:bottom-14
-
-        left-6
-        md:left-[8%]
-        lg:left-[11%]
-
         z-30
+
+        left-[1rem]
+        bottom-[1rem]
+
+        md:left-[8%]
+        md:bottom-[2rem]
+
+        lg:left-[11%]
+        lg:bottom-[3.5rem]
       "
     >
       <AnimatePresence mode="wait">
         <motion.div
           key={project.id}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
+          initial={{
+            opacity: 0,
+            y: 20,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          exit={{
+            opacity: 0,
+            y: -20,
+          }}
           transition={{
             duration: 0.45,
             ease: [0.22, 1, 0.36, 1],
@@ -41,60 +50,94 @@ export default function ProjectInfo({
           className="
             flex
             flex-col
-            lg:flex-row
-
             items-start
 
-            gap-3
-            lg:gap-5
-            xl:gap-8
+            gap-[0.6rem]
+
+            md:gap-[0.75rem]
+
+            lg:flex-row
+            lg:gap-[1.25rem]
+
+            xl:gap-[2rem]
           "
         >
           {/* LEFT */}
           <div
             className="
               w-full
-              lg:min-w-[230px]
-              xl:min-w-[274px]
+
+              lg:min-w-[14.375rem]
+              xl:min-w-[17.125rem]
             "
           >
+            {/* Project Title */}
             <p
               className="
                 font-ba4n
-                text-[clamp(2rem,4vw,2.5rem)]
                 leading-none
                 tracking-[-0.05em]
+
+                text-[1.35rem]
+
+                md:text-[2rem]
+
+                lg:text-[clamp(2rem,4vw,2.5rem)]
               "
             >
               {project.title}
             </p>
 
+            {/* Period + Role */}
             <div
               className="
-                mt-5
-                space-y-1
-
                 font-ba4n
-                text-[clamp(1rem,1.5vw,1.3rem)]
-                leading-[1.5]
+                leading-[1.4]
                 tracking-[-0.03em]
-
                 text-black/60
+
+                mt-[0.75rem]
+                space-y-[0.1rem]
+                text-[0.8rem]
+
+                md:mt-[1rem]
+                md:space-y-[0.2rem]
+                md:text-[1rem]
+
+                lg:mt-[1.25rem]
+                lg:space-y-[0.25rem]
+                lg:text-[clamp(1rem,1.5vw,1.3rem)]
               "
             >
               <p>{project.period}</p>
               <p>{project.role}</p>
             </div>
 
-            <div className="mt-7">
+            {/* Contribution */}
+            <div
+              className="
+                mt-[1.1rem]
+
+                md:mt-[1.4rem]
+
+                lg:mt-[1.75rem]
+              "
+            >
               <p
                 className="
-                  mb-2
                   font-ba4n
-                  text-[0.85rem]
                   uppercase
                   tracking-[0.05em]
                   text-black/40
+
+                  mb-[0.3rem]
+                  text-[0.65rem]
+
+                  md:mb-[0.4rem]
+                  md:text-[0.75rem]
+
+                  lg:mb-[0.5rem]
+                  lg:text-[0.85rem]
                 "
               >
                 Contribution
@@ -103,9 +146,14 @@ export default function ProjectInfo({
               <p
                 className="
                   font-ba4n
-                  text-[clamp(1.2rem,2vw,1.5rem)]
                   tracking-[-0.03em]
                   text-black/60
+
+                  text-[0.9rem]
+
+                  md:text-[1.1rem]
+
+                  lg:text-[clamp(1.2rem,2vw,1.5rem)]
                 "
               >
                 {project.contribution}
@@ -113,25 +161,42 @@ export default function ProjectInfo({
             </div>
           </div>
 
-          {/* CENTER */}
+          {/* TECH + TOOLS */}
           <div
             className="
               w-full
-              lg:min-w-[230px]
+
+              lg:min-w-[14.375rem]
             "
           >
-            <div className="flex gap-3">
+            <div
+              className="
+                flex
 
+                gap-[1.5rem]
+
+                md:gap-[2rem]
+
+                lg:gap-[0.75rem]
+              "
+            >
               {/* Tech */}
               <div className="flex-1">
                 <p
                   className="
-                    mb-2
                     font-ba4n
-                    text-[0.85rem]
                     uppercase
                     tracking-[0.05em]
                     text-black/40
+
+                    mb-[0.3rem]
+                    text-[0.65rem]
+
+                    md:mb-[0.4rem]
+                    md:text-[0.75rem]
+
+                    lg:mb-[0.5rem]
+                    lg:text-[0.85rem]
                   "
                 >
                   Tech
@@ -139,12 +204,20 @@ export default function ProjectInfo({
 
                 <div
                   className="
-                    space-y-1
                     font-ba4n
-                    text-[clamp(1rem,1.5vw,1.2rem)]
-                    leading-[1.35]
                     tracking-[-0.01em]
                     text-black/60
+
+                    space-y-[0.1rem]
+                    text-[0.8rem]
+                    leading-[1.3]
+
+                    md:space-y-[0.2rem]
+                    md:text-[1rem]
+
+                    lg:space-y-[0.25rem]
+                    lg:text-[clamp(1rem,1.5vw,1.2rem)]
+                    lg:leading-[1.35]
                   "
                 >
                   {project.tech.map((item) => (
@@ -157,12 +230,19 @@ export default function ProjectInfo({
               <div className="flex-1">
                 <p
                   className="
-                    mb-2
                     font-ba4n
-                    text-[0.85rem]
                     uppercase
                     tracking-[0.05em]
                     text-black/40
+
+                    mb-[0.3rem]
+                    text-[0.65rem]
+
+                    md:mb-[0.4rem]
+                    md:text-[0.75rem]
+
+                    lg:mb-[0.5rem]
+                    lg:text-[0.85rem]
                   "
                 >
                   Tools
@@ -170,12 +250,20 @@ export default function ProjectInfo({
 
                 <div
                   className="
-                    space-y-1
                     font-ba4n
-                    text-[clamp(1rem,1.5vw,1.2rem)]
-                    leading-[1.35]
                     tracking-[-0.01em]
                     text-black/60
+
+                    space-y-[0.1rem]
+                    text-[0.8rem]
+                    leading-[1.3]
+
+                    md:space-y-[0.2rem]
+                    md:text-[1rem]
+
+                    lg:space-y-[0.25rem]
+                    lg:text-[clamp(1rem,1.5vw,1.2rem)]
+                    lg:leading-[1.35]
                   "
                 >
                   {project.tools.map((item) => (
@@ -183,39 +271,8 @@ export default function ProjectInfo({
                   ))}
                 </div>
               </div>
-
             </div>
           </div>
-
-          {/* IMAGE */}
-          {/* <div
-            className="
-              relative
-              overflow-hidden
-              rounded-sm
-              shrink-0
-
-              w-[160px]
-              h-[210px]
-
-              md:w-[190px]
-              md:h-[250px]
-
-              lg:w-[220px]
-              lg:h-[290px]
-
-              xl:w-[250px]
-              xl:h-[330px]
-            "
-          >
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              priority
-              className="object-cover"
-            />
-          </div> */}
         </motion.div>
       </AnimatePresence>
     </div>
