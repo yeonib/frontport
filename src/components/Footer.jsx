@@ -77,7 +77,7 @@ export default function Footer() {
                       rel="noopener noreferrer"
                       className="text-[clamp(1.25rem,1.3vw,1.6rem)] transition-opacity hover:opacity-60"
                     >
-                      https://github.com/yeonib/frontport.git
+                      View Source Code
                     </a>
                   </div>
 
