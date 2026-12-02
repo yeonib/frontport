@@ -116,11 +116,11 @@ export default function ContactHero() {
                 text-[#000]
               "
             >
-              Have a question about
+              제가 만들어가는 웹과 사용하는 기술,
               <br />
-              my work, frontend,
+              그리고 앞으로 쌓아갈 경험과
               <br />
-              publishing or collaboration?
+              가능성이 궁금하신가요?
             </p>
 
           </div>

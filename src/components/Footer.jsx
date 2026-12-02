@@ -72,7 +72,7 @@ export default function Footer() {
                     </p>
 
                     <a
-                      href="https://github.com/yourname"
+                      href="https://github.com/yeonib/frontport.git"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[clamp(1.25rem,1.3vw,1.6rem)] transition-opacity hover:opacity-60"
