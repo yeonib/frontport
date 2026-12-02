@@ -33,14 +33,14 @@ export default function Footer() {
                   Web Publisher
                 </h3>
                 <p className="mt-6 font-ba4n text-[clamp(1.25rem,1.3vw,1.6rem)] leading-[1.7]">
-                  Building responsive web
+                  최신 웹 기술을 활용하여
                   <br />
-                  experiences with modern
+                  다양한 환경에 대응하는
                   <br />
-                  technologies.
+                  반응형 웹 경험을 구현합니다.
                 </p>
                 <p className="mt-6 font-ba4n text-[clamp(1.25rem,1.3vw,1.6rem)]">
-                  Thanks for visiting.
+                  방문해 주셔서 감사합니다.
                 </p>
                 <p className="mt-6 text-sm text-neutral-500">
                   © 2026 YEONHEE
